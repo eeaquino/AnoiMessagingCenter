@@ -40,4 +40,4 @@ Measured 2026-11-05 with BenchmarkDotNet 0.15.8 (ShortRun: 3 warmups, 3 iteratio
 - The no-subscriber case is within run-to-run noise; both implementations perform one lookup and return.
 - Subscribe/unsubscribe does slightly more work per write (copy-on-write array plus the weak anchor), but
   allocates about 17% less than the baseline.
-- Reproduce with `dotnet run --project benchmarks/AnoiMessagingCenter.Benchmarks -c Release -- --filter "*" --job short`.
+- Reproduce with `dotnet run --project benchmarks/AnoiMessagingCenter.Benchmarks -c Release --framework net10.0 -- --filter "*" --job short`.
