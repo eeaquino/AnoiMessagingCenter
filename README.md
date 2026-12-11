@@ -1,6 +1,6 @@
 # AnoiMessagingCenter
 
-Allocation-conscious, weak-reference messaging center for .NET 10+. It is a drop-in replacement for the
+Allocation-conscious, weak-reference messaging center targeting .NET 10 and .NET 11. It is a drop-in replacement for the
 original `IMessagingCenter` / `MessagingCenter` implementation: same members, same synchronous delivery,
 no reflection on the send path, and subscriptions are released when their subscriber is collected.
 
@@ -105,6 +105,8 @@ The hot path is one dictionary lookup, one lock/unlock to snapshot the subscript
 walk. Callbacks always run outside the lock, so they may send, subscribe, or unsubscribe re-entrantly.
 
 ## Building
+
+Use the .NET 11 SDK and install the .NET 10 runtime to run tests for both targets.
 
 ```bash
 dotnet build AnoiMessagingCenter.sln -c Release
